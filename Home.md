@@ -29,14 +29,18 @@
 ---
 ## 📑 문서 가이드  
 
-### 모델 로드
-- [🖲️ 질병 단순 예측 모델 로드](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/모델-로드)
+### 🖲️ 모델 로드
+- [💾 모델 로드 방법](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/모델-로드-방법)
+- [💠 질병 단순 예측 모델 로드](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/질병-단순-예측-모델-로드)
+- [💠 진료과 예측 모델 로드](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/질병-단순-예측-모델-로드)
+- [💠 질병 심화 예측 모델 로드](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/질병-단순-예측-모델-로드)
 
-### 예측 방식
-- [🔮 top-k 예측 방식](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/top-k-예측-방식)
+### 🔮예측 방식
+- [💠 top-k 예측 방식](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/top-k-예측-방식)
 
 ### 📡 라우트 설정
 - [📡 질병 예측 라우트 설정](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/질병-예측-라우트-설정)
 
 ### 🔖 부록
 - [📨 POST 요청 테스트](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/POST-요청-테스트)
+- [📁 github LFS](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/LFS)

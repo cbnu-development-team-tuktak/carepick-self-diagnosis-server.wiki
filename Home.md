@@ -36,7 +36,7 @@
 - [💠 질병 심화 예측 모델 로드](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/질병-심화-예측-모델-로드)
 
 ### 🔮예측 방식
-- [💠 top-k 예측 방식](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/top-k-예측-방식)
+- [💠 top-k 예측 방식](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/top--k-예측-방식)
 
 ### 📡 라우트 설정
 - [📡 질병 예측 라우트 설정](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/질병-예측-라우트-설정)

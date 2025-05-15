@@ -6,7 +6,7 @@
 
 ---
 
-### POST 메서드 응답 송수신 방법
+### 🅿️ POST 메서드 응답 송수신 방법
 1. **요청 주소 입력**  
    ```
    http://localhost:5000/disease/mini

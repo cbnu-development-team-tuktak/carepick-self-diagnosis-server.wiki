@@ -42,4 +42,4 @@
 
 ### 🔖 부록
 - [📨 POST 요청 테스트](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/POST-요청-테스트)
-- [📁 github LFS](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/LFS)
+- [📁 Github LFS](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/Github-LFS)

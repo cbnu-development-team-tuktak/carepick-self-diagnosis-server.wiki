@@ -27,3 +27,10 @@
   특정 진료과에 속한 질병만을 대상으로 예측을 수행하는 **2단계 심화 모델**입니다.
 
 ---
+## 📑 문서 가이드  
+
+### **질병 직접 예측 모델**
+- [🔮 질병 예측 방식](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/질병-예측-방식)
+- [🖲️ 모델 로드](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/모델-로드)
+- [📡 라우트 설정](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/라우트-설정)
+- [🔖 부록](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/부록)

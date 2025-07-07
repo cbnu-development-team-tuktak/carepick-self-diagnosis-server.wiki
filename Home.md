@@ -40,6 +40,8 @@
 ### 📡 라우트 설정
 - [📡 질병 예측 라우트 설정](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/질병-예측-라우트-설정)
 
+### 📦 배포
+- [📕 AWS 인프라 개념 정리](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/AWS-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B0%9C%EB%85%90-%EC%A0%95%EB%A6%AC)
 ### 🔖 부록
 - [📨 POST 요청 테스트](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/POST-요청-테스트)
-- [📁 Github LFS](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/Github-LFS)
+- [📁 Github LFS](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/LFS)

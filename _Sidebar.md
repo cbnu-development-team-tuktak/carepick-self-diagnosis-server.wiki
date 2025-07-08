@@ -14,7 +14,7 @@
 ### 📦 배포
 - [📕 AWS 인프라 개념 정리](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/AWS-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B0%9C%EB%85%90-%EC%A0%95%EB%A6%AC)
 - [⚙️ EC2 인스턴스 설정 및 구성 절차](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/EC2-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EC%84%A4%EC%A0%95-%EB%B0%8F-%EA%B5%AC%EC%84%B1-%EC%A0%88%EC%B0%A8)
-
+- 📩 WinSCP를 통한 서버 소스 코드 복제
 ### 🔖 부록
 - [📨 POST 요청 테스트](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/POST-요청-테스트)
 - [📁 Github LFS](https://github.com/cbnu-development-team-tuktak/carepick-self-diagnosis-server/wiki/LFS)

@@ -49,3 +49,8 @@
   ```
 
 ---
+
+### 4️⃣ EBS 디스크 볼륨 확장
+1. AWS 콘솔 → EC2 → 왼쪽 메뉴에서 **Elastic Block Store" → "Volumes" 선택
+2. 현재 연결된 루트 볼륨 선택 (`/dev/nvme0n1`)
+3. 상단 **"Actions" → "Modify Volume"**을 클릭

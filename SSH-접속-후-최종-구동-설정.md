@@ -90,6 +90,7 @@ sudo mkswap /swapfile
 
 # swap 활성화 
 sudo swapon /swapfile
+```
 ---
 
 #### (2) Swap 활성화 확인

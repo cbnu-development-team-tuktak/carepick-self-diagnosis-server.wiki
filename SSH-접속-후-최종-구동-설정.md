@@ -79,9 +79,16 @@
 
 #### (1) Swap 파일 생성 및 활성화
 ```bash
+# 4GB 크기의 swap 파일을 생성
 sudo fallocate -l 4G /swapfile
+
+# 생성한 swap 파일의 권한을 600으로 설정 (소유자만 읽고 쓸 수 있도록)
 sudo chmod 600 /swapfile
+
+# swap 영역으로 초기화
 sudo mkswap /swapfile
+
+# swap 활성화 
 sudo swapon /swapfile
 ---
 

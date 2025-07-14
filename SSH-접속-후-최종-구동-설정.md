@@ -122,32 +122,53 @@ sudo nano /etc/systemd/system/carepick.service
 ```
 
 ```ini
+# 서비스 설명 및 네트워크가 준비된 후 시작되도록 설정
 [Unit]
 Description=Carepick Flask Gunicorn Service
 After=network.target
 
 [Service]
+# 서비스를 실행할 사용자
 User=ubuntu
+
+# 서비스의 작업 디렉토리 (Flask 앱이 위치한 폴더)
 WorkingDirectory=/home/ubuntu/carepick-self-diagnosis-server
-ExecStart=/home/ubuntu/.local/bin/gunicorn -w -4 -b 0.0.0.0:10000 app:app
+
+# Gunicorn을 사용하여 앱 실행
+ExecStart=/home/ubuntu/.local/bin/gunicorn -w 4 -b 0.0.0.0:10000 app:app
+
+# 서비스가 중단될 경우 자동 재시작
 Restart=always
-Environment="PATH=/home/ubuntu/.local/bin/usr/bin"
+
+# 실행 환경의 PATH 설정
+Environment="PATH=/home/ubuntu/.local/bin:/usr/bin"
 
 [Install]
+# 시스템 부팅 시 자동 시작
 WantedBy=multi-user.target
 ```
 
 #### (3) 서비스 활성화 및 시작
 ```bash
+# systemd 자체를 다시 실행
 sudo systemctl daemon-reexec
+
+# systemd 설정 파일 변경 내용을 반영
 sudo systemctl daemon-reload
+
+# carepick 서비스를 부팅 시 자동 시작 되도록 부팅
 sudo systemctl enable carepick
+
+# carepick 서비스를 즉시 시작
 sudo systemctl start carepick
 ```
 
 #### (4) 서비스 상태 및 로그 확인
 ```bash
+# carepick 서비스의 현재 상태 확인
 sudo systemctl status carepick
+
+# carepick 서비스의 실시간 로그 출력
 journalctl -u carepick -f
 ```
 
@@ -159,13 +180,21 @@ journalctl -u carepick -f
 
 #### (1) 로그 디렉토리 지정 (예: `/var/log/carepick`)
 ```bash
+# carepick 전용 로그 디렉토리 생성
 sudo mkdir -p /var/log/carepick
+
+# 해당 디렉토리의 소유자를 ubuntu 사용자로 변경
 sudo chown ubuntu:ubuntu /var/log/carepick
 ```
 
 #### (2) gunicorn 실행 경로 수정 (로그 경로 포함)
 `ExecStart`를 수정
 ```ini
+# Gunicorn으로 Flask 앱 실행
+# -w 4: 워커 4개 사용
+# -b 0.0.0.0:10000: 모든 IP에서 포트 10000으로 접속 허용
+# --access-logfile: 접근 로그 저장 위치
+# --error-logfile: 에러 로그 저장 위치
 ExecStart=/home/ubuntu/.local/bin/gunicorn -w 4 -b 0.0.0.0:10000 app:app \
   --access-logfile /var/log/carepick/access.log \
   --error-logfile /var/log/carepick/error.log
@@ -177,12 +206,13 @@ sudo nano /etc/logrotate.d/carepick
 ```
 
 ```nginx
+# /var/log/carepick 디렉토리의 모든 .log 파일을 대상으로 로그 순환 설정
 /var/log/carepick/*.log {
-    daily
-    rotate 7
-    compress
-    missingok
-    notifempty
-    copytruncate
+    daily # 매일 로그 순환
+    rotate 7 # 최대 7개까지 보관 (8일차부터 삭제)
+    compress # 오래된 로그는 gzip 등으로 압축
+    missingok # 로그 파일이 없어도 에러 없이 통과
+    notifempty # 로그가 비어있으면 순환하지 않음
+    copytruncate # 로그 파일을 복사한 후 원본 파일 내용을 바꿈
 }
 ```

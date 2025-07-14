@@ -51,6 +51,22 @@
 ---
 
 ### 4️⃣ EBS 디스크 볼륨 확장
+
+#### (1) AWS 콘솔에서 디스크 크기 확장
 1. AWS 콘솔 → EC2 → 왼쪽 메뉴에서 **Elastic Block Store → Volumes** 선택
 2. 현재 연결된 루트 볼륨 선택 (`/dev/nvme0n1`)
 3. 상단 **Actions → Modify Volume**을 클릭
+4. **Size** 항목을 기존의 8GB에서 더 큰 값 16GB로 변경 후 "Modify" 버튼 클릭
+5. 수 초 내로 `optimizing` 상태로 바뀐 것을 확인
+
+#### (2) 인스턴스 내에서 확장 적용
+- SSH로 접속한 후 파일 시스템에 확장을 적용
+  ```bash
+  # 파일 시스템 확장 적용 (ext4 기준)
+  sudo grwopart /dev/nvme0n1 1
+  sudo resize2fx /dev/nvme0n1p1
+  ```
+- 디스크 확장을 확인
+  ```bash
+  df -h
+  ``` 

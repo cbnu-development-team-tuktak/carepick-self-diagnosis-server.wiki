@@ -100,6 +100,7 @@ free -h
 
 #### (3) 부팅 시 자동 적용
 ```bash
+# 부팅 시 swap 자동 마운트 설정을 /etc/fstab에 추가
 echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
 ```
 
@@ -108,7 +109,10 @@ EC2 시작 시 Flask 앱이 자동 실행되도록 systemd에 등록
 
 #### (1) Gunicorn 테스트 실행
 ```bash
+# 프로젝트 디렉토리로 이동
 cd ~/carepick-self-diagnosis-server
+
+# Gunicorn으로 Flask 앱 실행 (워커 4개, 포트 10000에서 외부 접속 허용)
 gunicorn -w 4 -b 0.0.0.0:10000 app:app
 ```
 

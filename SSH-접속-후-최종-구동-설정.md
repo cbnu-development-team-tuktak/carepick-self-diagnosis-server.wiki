@@ -132,6 +132,45 @@ sudo systemctl daemon-reload
 sudo systemctl enable carepick
 sudo systemctl start carepick
 ```
+
+#### (4) 서비스 상태 및 로그 확인
+```bash
+sudo systemctl status carepick
+journalctl -u carepick -f
+```
+
 ---
 
-7️⃣ 로그 용량 자동 정리
+7️⃣ 로그 용량 자동 정리 설정 (logrotate)
+
+로그가 지속적으로 쌓이는 것을 방지하기 위해 `logrotate`를 설정
+
+#### (1) 로그 디렉토리 지정 (예: `/var/log/carepick`)
+```bash
+sudo mkdir -p /var/log/carepick
+sudo chown ubuntu:ubuntu /var/log/carepick
+```
+
+#### (2) gunicorn 실행 경로 수정 (로그 경로 포함)
+`ExecStart`를 수정
+```ini
+ExecStart=/home/ubuntu/.local/bin/gunicorn -w 4 -b 0.0.0.0:10000 app:app \
+  --access-logfile /var/log/carepick/access.log \
+  --error-logfile /var/log/carepick/error.log
+```
+
+#### (3) logrotate 설정 추가
+```bash
+sudo nano /etc/logrotate.d/carepick
+```
+
+```nginx
+/var/log/carepick/*.log {
+    daily
+    rotate 7
+    compress
+    missingok
+    notifempty
+    copytruncate
+}
+```

@@ -70,3 +70,68 @@
   ```bash
   df -h
   ``` 
+
+---
+
+5️⃣ 가상 메모리 설정
+물리 메모리가 부족한 상황에서 서버가 정상 작동하도록, <br>
+가상 메모리(swap)을 수동으로 생성
+
+#### (1) Swap 파일 생성 및 활성화
+```bash
+sudo fallocate -l 4G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+---
+
+#### (2) Swap 활성화 확인
+```bash
+free -h
+```
+
+#### (3) 부팅 시 자동 적용
+```bash
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+```
+
+6️⃣ systemd 서비스 등록
+EC2 시작 시 Flask 앱이 자동 실행되도록 systemd에 등록
+
+#### (1) Gunicorn 테스트 실행
+```bash
+cd ~/carepick-self-diagnosis-server
+gunicorn -w 4 -b 0.0.0.0:10000 app:app
+```
+
+#### (2) systemd 서비스 파일 생성
+```bash
+sudo nano /etc/systemd/system/carepick.service
+```
+
+```ini
+[Unit]
+Description=Carepick Flask Gunicorn Service
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/carepick-self-diagnosis-server
+ExecStart=/home/ubuntu/.local/bin/gunicorn -w -4 -b 0.0.0.0:10000 app:app
+Restart=always
+Environment="PATH=/home/ubuntu/.local/bin/usr/bin"
+
+[Install]
+WantedBy=multi-user.target
+```
+
+#### (3) 서비스 활성화 및 시작
+```bash
+sudo systemctl daemon-reexec
+sudo systemctl daemon-reload
+sudo systemctl enable carepick
+sudo systemctl start carepick
+```
+---
+
+7️⃣ 로그 용량 자동 정리
